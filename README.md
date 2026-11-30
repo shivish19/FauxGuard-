@@ -225,10 +225,6 @@ By combining image classification with phishing URL analysis, the project aims t
 
 The system provides a foundation for further research and development in AI-driven cybersecurity applications.
 
-## 🔗 Project Links
-
-- **GitHub Repository:** https://github.com/ayushkatiyar523-eng/DeepFake-Detector
-- **Hugging Face Demo:** https://huggingface.co/spaces/anonymousananta/atharv-image-detector
 
 ## 📜 Disclaimer
 

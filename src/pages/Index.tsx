@@ -205,7 +205,7 @@ const Index = () => {
 
             {analysisResult !== null && (
               <>
-                <ResultPanel confidence={analysisResult} />
+                <ResultPanel fakeProbability={analysisResult} />
                 <div className="flex justify-center gap-4 mt-6">
                   <Button
                     variant="outline"
