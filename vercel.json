@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/predict",
+      "destination": "https://anonymousananta-atharv-image-detector.hf.space/predict"
+    }
+  ]
+}

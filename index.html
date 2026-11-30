@@ -1,28 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
-    <title>Multi-Model AI Agent | Deepfake Detection</title>
-    <meta name="description" content="Advanced AI-powered deepfake detection using multi-model intelligence. Analyze images for manipulation and authenticity with cutting-edge technology." />
-    <meta name="author" content="Multi-Model AI Agent" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deepfake Image Detector</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
+    img { max-width: 100%; border-radius: 8px; margin-top: 12px; }
+    button { padding: 10px 18px; margin-top: 12px; cursor: pointer; }
+    #result { margin-top: 16px; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <h2>Deepfake Image Detector</h2>
+  <input type="file" id="file" accept="image/*" />
+  <br />
+  <img id="preview" style="display:none" />
+  <button id="btn">Analyze</button>
+  <div id="result"></div>
 
-    <meta property="og:title" content="Multi-Model AI Agent | Deepfake Detection" />
-    <meta property="og:description" content="Advanced AI-powered deepfake detection using multi-model intelligence" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  <script>
+    const fileInput = document.getElementById("file");
+    const preview = document.getElementById("preview");
+    const result = document.getElementById("result");
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-  </head>
+    fileInput.onchange = () => {
+      const f = fileInput.files[0];
+      if (f) { preview.src = URL.createObjectURL(f); preview.style.display = "block"; }
+    };
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    document.getElementById("btn").onclick = async () => {
+      const f = fileInput.files[0];
+      if (!f) { result.textContent = "Please choose an image first."; return; }
+      result.textContent = "Analyzing... (first request may take up to a minute)";
+      const fd = new FormData();
+      fd.append("file", f);
+      try {
+        const res = await fetch("/api/predict", { method: "POST", body: fd });
+        if (!res.ok) throw new Error("Server returned " + res.status);
+        const { result: score } = await res.json();
+        // ⚠️ Confirm with your friend which class is which (see below)
+        const label = score >= 0.5 ? "Real" : "Fake";
+        const conf = (score >= 0.5 ? score : 1 - score) * 100;
+        result.textContent = `${label} (${conf.toFixed(1)}% confidence, raw score ${score.toFixed(4)})`;
+      } catch (e) {
+        result.textContent = "Error: " + e.message;
+      }
+    };
+  </script>
+</body>
 </html>
